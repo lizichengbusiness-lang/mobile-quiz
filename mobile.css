@@ -1,0 +1,368 @@
+.topbar {
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+}
+
+.quiz-library {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hero-copy h1 {
+  overflow-wrap: anywhere;
+}
+
+#continue-slot:not(:empty) {
+  margin-top: 20px;
+}
+
+#continue-slot .quick-card {
+  width: min(100%, 22rem);
+  min-height: 60px;
+}
+
+#continue-slot:not(:empty) + .hero-actions {
+  margin-top: 12px;
+}
+
+.filter-bar .select-wrap {
+  padding: 0;
+}
+
+.select-wrap svg {
+  position: absolute;
+  left: 10px;
+}
+
+.select-wrap select {
+  padding: 0 28px 0 30px;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 880px) {
+  .mobile-only.pill-btn {
+    min-height: 44px;
+    padding-inline: 10px;
+    font-size: .875rem;
+    white-space: nowrap;
+  }
+
+  #filter-toggle[aria-expanded="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .filter-bar[data-expanded="false"] {
+    display: none;
+  }
+
+  .filter-bar[data-expanded="true"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    padding: 0;
+  }
+
+  .filter-bar .segmented,
+  .filter-bar .select-wrap:has(#section-select) {
+    grid-column: 1 / -1;
+  }
+
+  .filter-bar .segmented button {
+    flex: 1;
+    height: auto;
+    min-height: 44px;
+    padding: 6px;
+    color: var(--ink-2);
+    font-size: .875rem;
+  }
+
+  .filter-bar .segmented button.active {
+    color: var(--accent);
+  }
+
+  .filter-bar .select-wrap,
+  .filter-bar .toggle-btn {
+    min-width: 0;
+    height: 46px;
+  }
+
+  .filter-bar select {
+    width: 100%;
+    max-width: none;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 680px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .topbar {
+    gap: 6px;
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    padding-right: max(14px, env(safe-area-inset-right, 0px));
+  }
+
+  .topbar-actions,
+  .practice-head-actions {
+    gap: 5px;
+  }
+
+  .brand {
+    min-width: 0;
+    min-height: 44px;
+    gap: 7px;
+  }
+
+  .brand-mark {
+    flex: none;
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-text {
+    min-width: 0;
+  }
+
+  .brand-text strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .topbar .icon-btn,
+  .back-btn,
+  .q-icon-btn,
+  .modal-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .view {
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    padding-right: max(14px, env(safe-area-inset-right, 0px));
+  }
+
+  .hero {
+    padding-top: 22px;
+    padding-bottom: 24px;
+  }
+
+  .hero-copy h1 {
+    margin-top: 0;
+    font-size: clamp(1.75rem, 7.4vw, 2.75rem);
+    line-height: 1.24;
+  }
+
+  .hero-sub {
+    margin-top: 10px;
+    color: var(--ink-2);
+  }
+
+  .hero-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .hero-actions .btn,
+  .bank-actions .btn {
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 8px;
+  }
+
+  .hero-actions svg,
+  .question-nav svg {
+    display: none;
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .stats-row .stat-card,
+  .stats-row .stat-card:last-child {
+    grid-column: auto;
+    padding: 9px 3px;
+    text-align: center;
+  }
+
+  .stat-card .stat-value {
+    font-size: 1.125rem;
+  }
+
+  .stat-value small {
+    display: none;
+  }
+
+  .stat-label {
+    color: var(--ink-2);
+    font-size: .75rem;
+    letter-spacing: 0;
+  }
+
+  #view-practice {
+    padding-bottom: calc(106px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .practice-head {
+    gap: 7px;
+    padding-bottom: 10px;
+  }
+
+  .practice-title {
+    overflow: visible;
+    font-size: 1rem;
+    white-space: normal;
+  }
+
+  .practice-sub {
+    display: none;
+  }
+
+  .progress-meta {
+    color: var(--ink-2);
+    font-size: .875rem;
+  }
+
+  .progress-wrap {
+    margin-bottom: 12px;
+  }
+
+  .question-card {
+    min-height: 0;
+    padding: 14px;
+    border-radius: 16px;
+    scroll-margin-top: calc(68px + env(safe-area-inset-top, 0px));
+  }
+
+  .q-top {
+    gap: 3px 6px;
+  }
+
+  .q-top .badge.section {
+    order: 1;
+    width: 100%;
+    height: auto;
+    min-height: 22px;
+    border: none;
+    padding: 0;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .q-stem {
+    margin: 12px 0 16px;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .options {
+    gap: 8px;
+  }
+
+  .option,
+  .judge .option {
+    min-height: 52px;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .option .opt-text,
+  .judge .option .opt-text,
+  .fill-input {
+    min-width: 0;
+    font-size: 1rem;
+  }
+
+  .option .opt-mark {
+    width: 17px;
+  }
+
+  .option .opt-mark:empty {
+    display: none;
+  }
+
+  .answer-hint,
+  .feedback-body,
+  .modal-note {
+    font-size: .875rem;
+  }
+
+  .feedback {
+    padding: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .question-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 65;
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 8px max(14px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+    border: none;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--bg);
+  }
+
+  .question-nav .btn {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .practice-main:has(input:focus) .question-nav {
+    visibility: hidden;
+  }
+
+  .modal-backdrop {
+    padding: max(10px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+  }
+
+  .modal {
+    max-height: 85dvh;
+    padding: 15px;
+    overscroll-behavior: contain;
+  }
+
+  .modal-answer-grid {
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    max-height: 49dvh;
+    overscroll-behavior: contain;
+  }
+
+  .modal-answer-grid .answer-cell,
+  .modal .summary-actions .btn {
+    min-height: 44px;
+  }
+
+  .toast-root {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-mark {
+    display: none;
+  }
+
+  .practice-head-actions .pill-btn svg {
+    display: none;
+  }
+}

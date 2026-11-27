@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="《大数据》与《社会科学方法论（南开大学）》两套题库刷题工具，支持顺序练习、随机抽题、背题模式、错题本、收藏与进度保存。">
+<title>大数据 · 社科 · 刷题本</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6b58'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' fill='%23f7f3e9' text-anchor='middle'%3E%E5%88%B7%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="methods-styles.css">
+<link rel="stylesheet" href="./mobile.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="brand" data-action="go-home" aria-label="回到首页">
+      <span class="brand-mark" aria-hidden="true">刷</span>
+      <span class="brand-text"><strong>大数据 · 社科</strong><em>刷题本</em></span>
+    </button>
+    <div class="topbar-actions">
+      <a class="quiz-library" href="./index.html">题库</a>
+      <span class="local-badge" title="学习记录仅保存在本机浏览器">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+        本地存储
+      </span>
+      <button class="icon-btn" data-action="toggle-theme" title="切换深浅主题" aria-label="切换深浅主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+      </button>
+      <button class="icon-btn" data-action="show-help" title="使用说明" aria-label="使用说明">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9.2a2.4 2.4 0 0 1 4.6.9c0 1.6-2.3 2-2.3 3.4"/><path d="M12 17.2h.01"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="view" id="view-home">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>大数据与社会科学方法论</h1>
+        <p class="hero-sub"><b id="hero-total">—</b> 道题 · 大数据、社会科学方法论</p>
+        <div id="continue-slot"></div>
+        <div class="hero-actions">
+          <button class="btn primary" data-action="start" data-bank="all">
+            开始刷题
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <button class="btn ghost" data-action="start" data-bank="all" data-random="1">随机抽题</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="proof-card">
+          <div class="proof-head">
+            <span>题库总览 · 360 题</span>
+            <span class="stamp">已就绪</span>
+          </div>
+          <div class="proof-body">
+            <div class="proof-line"><i>01</i>大数据 · 194 题</div>
+            <div class="proof-line"><i>02</i>社科方法论 · 166 题</div>
+            <div class="proof-divider"></div>
+            <div class="proof-line conclusion"><i>∴</i>两门课，一遍刷完</div>
+          </div>
+          <svg class="venn bars" viewBox="0 0 260 120" role="presentation">
+            <rect x="38" y="20" width="72" height="72" rx="10"></rect>
+            <rect x="150" y="44" width="72" height="48" rx="10" class="bar-2"></rect>
+            <text class="value" x="74" y="61">194</text>
+            <text class="value" x="186" y="73">166</text>
+            <text x="74" y="111">大数据</text>
+            <text x="186" y="111">社科</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-row" id="home-stats" aria-label="学习统计"></section>
+
+    <section class="section-head">
+      <h2>选择题库</h2>
+      <p>两门课各自独立计进度，错题与收藏共用。</p>
+    </section>
+    <section class="bank-grid" id="bank-cards"></section>
+
+    <section class="quick-row" id="quick-actions"></section>
+
+    <footer class="home-foot">
+      <span>所有记录只保存在当前浏览器，换浏览器不会同步。</span>
+      <button class="link" data-action="show-notes">题库整理说明</button>
+    </footer>
+  </main>
+
+  <main class="view" id="view-practice" hidden>
+    <div class="practice-head">
+      <button class="icon-btn back-btn" data-action="go-home" title="返回首页" aria-label="返回首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="practice-heading">
+        <div class="practice-title" id="practice-title">练习</div>
+        <div class="practice-sub" id="practice-sub"></div>
+      </div>
+      <div class="practice-head-actions">
+        <button class="pill-btn mobile-only" id="filter-toggle" aria-expanded="false" aria-controls="practice-filters">筛选</button>
+        <button class="pill-btn mobile-only" data-action="open-card">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          答题卡
+        </button>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="practice-filters" data-expanded="false" role="group" aria-label="练习筛选">
+      <div class="segmented" id="bank-seg"></div>
+      <label class="select-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        <select id="section-select" aria-label="选择小节"></select>
+      </label>
+      <label class="select-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+        <select id="type-select" aria-label="选择题型"></select>
+      </label>
+      <button class="toggle-btn" id="order-btn" data-action="toggle-order" title="切换顺序 / 随机">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11M4 7l3-3M4 7l3 3M20 17H9M20 17l-3-3M20 17l-3 3"/></svg>
+        <span>顺序</span>
+      </button>
+      <button class="toggle-btn" id="cram-btn" data-action="toggle-cram" title="背题模式：直接显示答案">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+        <span>背题</span>
+      </button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progress-label">已答 0 / 0</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+    </div>
+
+    <div class="practice-grid">
+      <div class="practice-main">
+        <article class="question-card" id="question-card" aria-live="polite"></article>
+        <nav class="question-nav" id="question-nav" aria-label="切换题目">
+          <button class="btn nav-btn" data-action="prev" id="prev-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            上一题
+          </button>
+          <button class="btn primary nav-next" data-action="next" id="next-btn">
+            下一题
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </nav>
+        <p class="shortcut-hint desktop-only">快捷键：A–D / 1–4 选择 · Enter 提交或下一题 · ← → 切换题目 · F 收藏</p>
+      </div>
+
+      <aside class="practice-side" id="practice-side">
+        <div class="side-card">
+          <div class="side-head">
+            <h3>本轮进度</h3>
+            <span class="side-mode" id="side-mode">顺序练习</span>
+          </div>
+          <div class="ring-row">
+            <div class="ring" id="side-ring"><span id="side-ring-text">0%</span></div>
+            <div class="ring-stats" id="side-ring-stats"></div>
+          </div>
+          <div class="side-divider"></div>
+          <div class="card-grid-head">
+            <h3>答题卡</h3>
+            <div class="legend">
+              <span><i class="dot correct"></i>对</span>
+              <span><i class="dot wrong"></i>错</span>
+              <span><i class="dot"></i>未答</span>
+            </div>
+          </div>
+          <div class="answer-grid" id="answer-grid"></div>
+          <div class="side-actions">
+            <button class="side-link" data-action="jump-unanswered">定位未答</button>
+            <button class="side-link" data-action="show-summary">本轮总结</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+<script src="methods-data.js"></script>
+<script src="methods-app.js"></script>
+<script src="./mobile.js"></script>
+</body>
+</html>
